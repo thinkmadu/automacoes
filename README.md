@@ -98,3 +98,21 @@ push e pull request. Localmente:
 docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12 -color
 uvx zizmor --persona=pedantic .
 ```
+
+## Rulesets padrão
+
+Os modelos reutilizáveis de rulesets ficam em [`exemplos/rulesets/`](exemplos/rulesets/):
+
+| Arquivo | Alvo | O que exige |
+|---|---|---|
+| [`codigo-branches.json`](exemplos/rulesets/codigo-branches.json) | `~DEFAULT_BRANCH` e `refs/heads/develop` | PR (0 aprovações), check `ci-ok`, bloqueio de force push e deleção, bypass de `Repository admin` |
+| [`infra-main.json`](exemplos/rulesets/infra-main.json) | `~DEFAULT_BRANCH` | PR (0 aprovações), checks `actionlint` e `zizmor`, bloqueio de force push e deleção, bypass de `Repository admin` |
+| [`tags-release.json`](exemplos/rulesets/tags-release.json) | `refs/tags/v*` | Bloqueio de deleção, atualização e force push, bypass de `Repository admin` |
+
+Os mesmos arquivos funcionam tanto na importação pela interface web (**Settings > Rules > Rulesets > New ruleset > Import a ruleset**) quanto pela CLI:
+
+```bash
+gh api -X POST repos/thinkmadu/<repo>/rulesets --input exemplos/rulesets/codigo-branches.json
+```
+
+O único campo que muda entre repositórios é `context` dentro de `required_status_checks` quando o projeto não usa o job agregador `ci-ok`. O `integration_id: 15368` identifica o GitHub Actions e o `actor_id: 5` corresponde ao papel `Repository admin`.
