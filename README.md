@@ -1,4 +1,24 @@
-# automacoes
+<h1 align="center">automacoes</h1>
+
+<p align="center">Workflows reutilizáveis do GitHub Actions: a lógica mora aqui e cada repositório só chama.</p>
+
+<p align="center">
+  <a href="https://github.com/thinkmadu/automacoes/actions/workflows/validar.yml"><img alt="validar" src="https://github.com/thinkmadu/automacoes/actions/workflows/validar.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="Licença MITNC-1.0" src="https://img.shields.io/badge/licen%C3%A7a-MITNC--1.0-blue?style=flat"></a>
+</p>
+
+<p align="center">
+  <strong>Português</strong> · <a href="README.en.md" title="Read in English" aria-label="Read in English">English</a>
+</p>
+
+<p align="center">
+  <a href="#-como-chamar">Como chamar</a> ·
+  <a href="#-versões">Versões</a> ·
+  <a href="#-validação">Validação</a> ·
+  <a href="#-rulesets-padrão">Rulesets padrão</a>
+</p>
+
+---
 
 Workflows reutilizáveis do GitHub Actions para os meus repositórios. A lógica
 mora aqui; cada repositório guarda só um arquivo curto que chama o workflow.
@@ -15,7 +35,7 @@ Uma correção feita aqui chega a todos na próxima execução, sem tocar neles.
 
 Os arquivos prontos para copiar estão em [`exemplos/`](exemplos/).
 
-## Como chamar
+## 🚀 Como chamar
 
 ```yaml
 # .github/workflows/ci.yml no repositório que usa
@@ -83,14 +103,14 @@ PAT como segredo `token` do `release-please.yml`.
 Os segredos vão nomeados (`secrets: project-token: ...`), nunca com
 `secrets: inherit`: o workflow chamado recebe só o que precisa.
 
-## Versões
+## 🔖 Versões
 
 Toda action fica fixada por SHA de commit, com a tag ao lado. O Dependabot
 abre um pull request por semana com as versões novas, depois de uma semana de
 espera para cada release; a imagem do actionlint em
 [`validar.yml`](.github/workflows/validar.yml) é a única que se atualiza à mão.
 
-## Validação
+## ✅ Validação
 
 [`validar.yml`](.github/workflows/validar.yml) roda actionlint e zizmor em todo
 push e pull request. Localmente:
@@ -100,7 +120,7 @@ docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12 -color
 uvx zizmor --persona=pedantic .
 ```
 
-## Rulesets padrão
+## 🔐 Rulesets padrão
 
 Os modelos reutilizáveis de rulesets ficam em [`exemplos/rulesets/`](exemplos/rulesets/):
 
@@ -117,3 +137,7 @@ gh api -X POST repos/thinkmadu/<repo>/rulesets --input exemplos/rulesets/codigo-
 ```
 
 O único campo que muda entre repositórios é `context` dentro de `required_status_checks` quando o projeto não usa o job agregador `ci-ok`. O `integration_id: 15368` identifica o GitHub Actions e o `actor_id: 5` corresponde ao papel `Repository admin`.
+
+## 📄 Licença
+
+[MITNC-1.0](LICENSE) (MIT + NO CLAUDE): código disponível (*source-available*), não *open source*. Dá direitos no estilo MIT a todos, menos à Anthropic e a quem age por ela.
