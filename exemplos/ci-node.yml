@@ -16,3 +16,23 @@ jobs:
     # with:
     #   working-directory: frontend
     #   build: ""
+
+  # Check agregador exigido pelo ruleset codigo-branches.json. O check de um
+  # workflow reutilizável aparece como "ci / <job>", nunca como "ci-ok", por
+  # isso este job fica no caller. Não renomeie sem atualizar o ruleset.
+  ci-ok:
+    name: ci-ok
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [ci]
+    if: always()
+    permissions: {}
+    steps:
+      - name: Conferir o resultado do CI
+        env:
+          RESULTADO: ${{ needs.ci.result }}
+        run: |
+          if [ "$RESULTADO" != "success" ]; then
+            echo "O CI terminou com estado: $RESULTADO"
+            exit 1
+          fi
