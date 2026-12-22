@@ -136,7 +136,7 @@ Os mesmos arquivos funcionam tanto na importação pela interface web (**Setting
 gh api -X POST repos/thinkmadu/<repo>/rulesets --input exemplos/rulesets/codigo-branches.json
 ```
 
-O único campo que muda entre repositórios é `context` dentro de `required_status_checks` quando o projeto não usa o job agregador `ci-ok`. O `integration_id: 15368` identifica o GitHub Actions e o `actor_id: 5` corresponde ao papel `Repository admin`.
+O `codigo-branches.json` exige o check `ci-ok`, que vem do job agregador dos exemplos [`ci-python.yml`](exemplos/ci-python.yml) e [`ci-node.yml`](exemplos/ci-node.yml): o check de um workflow reutilizável aparece como `ci / python`, nunca como `ci-ok`, por isso o agregador fica no caller. Sem esse job, o ruleset trava todo merge. O único campo que muda entre repositórios é `context` dentro de `required_status_checks` quando o projeto não usa o job agregador `ci-ok`. O `integration_id: 15368` identifica o GitHub Actions e o `actor_id: 5` corresponde ao papel `Repository admin`.
 
 ## 📄 Licença
 
